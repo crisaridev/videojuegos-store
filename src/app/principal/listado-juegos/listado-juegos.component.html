@@ -1,0 +1,17 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Catálogo de Videojuegos</h2>
+  
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let juego of juegos">
+      <app-tarjeta-juego 
+        [juego]="juego" 
+        [mostrarBotonEliminar]="usuarioService.isLoggedIn()"
+        (eliminar)="eliminarJuego($event)">
+      </app-tarjeta-juego>
+    </div>
+  </div>
+
+  <div *ngIf="juegos.length === 0" class="alert alert-info text-center">
+    No hay juegos disponibles. ¡Agrega uno nuevo!
+  </div>
+</div>
