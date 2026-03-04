@@ -1,11 +1,14 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { JuegosService } from '../../servicios/juegos.service';
 
 @Component({
   selector: 'app-agregar-juego',
   templateUrl: './agregar-juego.component.html',
-  styleUrls: ['./agregar-juego.component.css']
+  styleUrls: ['./agregar-juego.component.css'],
+  standalone: true,
+  imports: [FormsModule]
 })
 export class AgregarJuegoComponent {
   juego = {

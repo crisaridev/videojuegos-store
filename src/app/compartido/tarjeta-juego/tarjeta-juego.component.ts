@@ -1,10 +1,13 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { NgIf } from '@angular/common';
 import { Juego } from '../../servicios/juegos.service';
 
 @Component({
   selector: 'app-tarjeta-juego',
   templateUrl: './tarjeta-juego.component.html',
-  styleUrls: ['./tarjeta-juego.component.css']
+  styleUrls: ['./tarjeta-juego.component.css'],
+  standalone: true,
+  imports: [NgIf]
 })
 export class TarjetaJuegoComponent {
   @Input() juego!: Juego;
