@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { NgIf } from '@angular/common';
 import { UsuarioService } from '../../servicios/usuario.service';
 
 @Component({
@@ -8,7 +9,7 @@ import { UsuarioService } from '../../servicios/usuario.service';
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
   standalone: true,
-  imports: [FormsModule]
+  imports: [FormsModule, RouterLink, NgIf]
 })
 export class LoginComponent {
   email: string = '';

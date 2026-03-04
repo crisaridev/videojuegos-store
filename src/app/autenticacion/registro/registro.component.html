@@ -9,57 +9,60 @@
           <form (ngSubmit)="onSubmit()" #registroForm="ngForm">
             <div class="mb-3">
               <label for="nombre" class="form-label">Nombre completo</label>
-              <input 
-                type="text" 
-                class="form-control" 
-                id="nombre" 
+              <input
+                type="text"
+                class="form-control"
+                id="nombre"
                 name="nombre"
-                [(ngModel)]="usuario.nombre" 
+                [(ngModel)]="usuario.nombre"
                 required>
             </div>
 
             <div class="mb-3">
               <label for="email" class="form-label">Email</label>
-              <input 
-                type="email" 
-                class="form-control" 
-                id="email" 
+              <input
+                type="email"
+                class="form-control"
+                id="email"
                 name="email"
-                [(ngModel)]="usuario.email" 
-                required 
+                [(ngModel)]="usuario.email"
+                required
                 email>
             </div>
 
             <div class="mb-3">
               <label for="password" class="form-label">Contraseña</label>
-              <input 
-                type="password" 
-                class="form-control" 
-                id="password" 
+              <input
+                type="password"
+                class="form-control"
+                id="password"
                 name="password"
-                [(ngModel)]="usuario.password" 
-                required 
+                [(ngModel)]="usuario.password"
+                required
                 minlength="6">
             </div>
 
             <div class="mb-3">
               <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
-              <input 
-                type="password" 
-                class="form-control" 
-                id="confirmPassword" 
+              <input
+                type="password"
+                class="form-control"
+                id="confirmPassword"
                 name="confirmPassword"
-                [(ngModel)]="usuario.confirmPassword" 
-                required>
+                [(ngModel)]="usuario.confirmPassword"
+                required
+                [class.is-invalid]="usuario.password && usuario.confirmPassword && usuario.password !== usuario.confirmPassword">
+              <div *ngIf="usuario.password && usuario.confirmPassword && usuario.password !== usuario.confirmPassword" class="invalid-feedback d-block">
+                Las contraseñas no coinciden
+              </div>
             </div>
 
             <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
             <div *ngIf="success" class="alert alert-success">{{ success }}</div>
 
-            <button 
-              type="submit" 
-              class="btn btn-primary w-100"
-              [disabled]="!registroForm.form.valid || usuario.password !== usuario.confirmPassword">
+            <button
+              type="submit"
+              class="btn btn-primary w-100">
               Registrarse
             </button>
           </form>
